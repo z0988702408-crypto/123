@@ -9,6 +9,7 @@
   <link rel="manifest" href="./manifest.json" />
   <title>台股監測儀表板</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
@@ -106,7 +107,13 @@
       </div>
 
       <div class="card">
-        <div class="muted" style="margin-bottom:6px;">③ 盤前試撮上漲／下跌家數（看盤軟體手動填入）</div>
+        <div class="muted" style="margin-bottom:6px;">③ 盤前試撮上漲／下跌家數（支援截圖 OCR、文字快填或手動輸入）</div>
+        <div class="row">
+          <input type="file" id="trialImg" accept="image/*" style="display:none;" onchange="ocrTrialImage(this)" />
+          <button type="button" onclick="document.getElementById('trialImg').click()">選截圖辨識</button>
+          <input id="trialRawText" placeholder="或貼上辨識文字（例：漲 520 跌 310）" />
+          <button type="button" onclick="parseTrialText()">帶入</button>
+        </div>
         <div class="row">
           <input id="trialUp" type="number" placeholder="上漲家數" />
           <input id="trialDown" type="number" placeholder="下跌家數" />
@@ -176,10 +183,15 @@
       mEl.textContent = `${ch.txt} (${item.change_pct ?? 0}%) · ${item.time} · ${item.source}`;
     }
 
-    function saveTrial() {
+    function saveTrial(sourceLabel = '看盤軟體') {
       const up = document.getElementById('trialUp').value;
       const down = document.getElementById('trialDown').value;
-      const payload = { up, down, savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) };
+      const payload = {
+        up,
+        down,
+        sourceLabel,
+        savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
+      };
       localStorage.setItem('premarketTrial', JSON.stringify(payload));
       renderTrial();
     }
@@ -193,7 +205,47 @@
       }
       document.getElementById('trialUp').value = raw.up || '';
       document.getElementById('trialDown').value = raw.down || '';
-      el.innerHTML = `<span class="up">上漲 ${raw.up || 0}</span> / <span class="down">下跌 ${raw.down || 0}</span>（填入時間 ${raw.savedAt} · 來源：看盤軟體）`;
+      el.innerHTML = `<span class="up">上漲 ${raw.up || 0}</span> / <span class="down">下跌 ${raw.down || 0}</span>（填入時間 ${raw.savedAt} · 來源：${raw.sourceLabel || '看盤軟體'}）`;
+    }
+
+    function parseTrialText(rawInput) {
+      const text = (rawInput ?? document.getElementById('trialRawText').value || '').replace(/,/g, '');
+      const upMatch = text.match(/(?:上漲|漲|adv)[^\d]{0,6}(\d{1,4})/i);
+      const downMatch = text.match(/(?:下跌|跌|dec)[^\d]{0,6}(\d{1,4})/i);
+
+      if (upMatch) document.getElementById('trialUp').value = upMatch[1];
+      if (downMatch) document.getElementById('trialDown').value = downMatch[1];
+
+      if (upMatch || downMatch) {
+        saveTrial('文字快填');
+      } else {
+        alert('沒抓到漲跌數字，請直接手動輸入上漲／下跌家數。');
+      }
+    }
+
+    async function ocrTrialImage(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const summary = document.getElementById('trialSummary');
+      summary.textContent = '正在辨識截圖數字...';
+      try {
+        const { data } = await Tesseract.recognize(file, 'chi_tra+eng');
+        const cleaned = data.text.replace(/\s+/g, ' ').trim();
+        document.getElementById('trialRawText').value = cleaned;
+        const upMatch = cleaned.match(/(?:上漲|漲|adv)[^\d]{0,6}(\d{1,4})/i);
+        const downMatch = cleaned.match(/(?:下跌|跌|dec)[^\d]{0,6}(\d{1,4})/i);
+        if (upMatch) document.getElementById('trialUp').value = upMatch[1];
+        if (downMatch) document.getElementById('trialDown').value = downMatch[1];
+        if (upMatch || downMatch) {
+          saveTrial('截圖 OCR');
+        } else {
+          summary.textContent = '截圖已讀出文字，但未抓到漲跌家數，請手動確認後按儲存。';
+        }
+      } catch (e) {
+        summary.textContent = '截圖辨識失敗，可改用 iPhone 捷徑複製文字後貼上。';
+      } finally {
+        input.value = '';
+      }
     }
 
     function addWatch() {
@@ -219,7 +271,6 @@
         taiexEl.className = ch.cls;
         taiexEl.textContent = `${ch.txt} (${d.taiex?.change_pct || 0}%)`;
 
-        // 開盤前 4 步
         const pm = d.premarket || {};
         renderQuote(pm.nasdaq, 'ndxClose', 'ndxMeta');
         renderQuote(pm.dow, 'djiClose', 'djiMeta');
@@ -233,7 +284,6 @@
           vixFlag.className = `badge ${vixVal >= 20 ? 'warn' : 'down'}`;
         }
 
-        // 三大法人
         const inst = (d.institutional_investors || []).filter(i => !i.name.includes('合計'));
         if (instChart) instChart.destroy();
         instChart = new Chart(document.getElementById('instChart'), {
@@ -245,7 +295,6 @@
           options: { plugins: { legend: { display: false } } }
         });
 
-        // 個股與 ETF
         const stockBody = document.getElementById('stockBody');
         stockBody.innerHTML = '';
         const fetched = new Set();

@@ -74,6 +74,16 @@
           <div class="muted">每日 22:00 自動更新</div>
         </div>
       </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="muted">均線距離監測（SMA 30 快線 vs. SMA 90 慢線）</div>
+          <span id="maSignalBadge" class="badge">待計算</span>
+        </div>
+        <div id="maSummary" class="muted" style="margin:6px 0 8px;">--</div>
+        <canvas id="maChart" height="150"></canvas>
+      </div>
+
       <div class="card">
         <div class="muted" style="margin-bottom:8px;">三大法人買賣超（億元）</div>
         <canvas id="instChart" height="170"></canvas>
@@ -131,7 +141,7 @@
           <button class="primary" onclick="addWatch()">新增</button>
         </div>
         <table>
-          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th></tr></thead>
+          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th></tr></thead>
           <tbody id="stockBody"></tbody>
         </table>
       </div>
@@ -142,7 +152,7 @@
       <div class="card">
         <div class="muted" style="margin-bottom:6px;">追蹤 ETF 盤後行情</div>
         <table>
-          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th></tr></thead>
+          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th></tr></thead>
           <tbody id="etfBody"></tbody>
         </table>
       </div>
@@ -151,6 +161,7 @@
 
   <script>
     let instChart = null;
+    let maChart = null;
     const savedWatch = JSON.parse(localStorage.getItem('myWatch') || '[]');
 
     document.querySelectorAll('.tab').forEach(btn => {
@@ -187,9 +198,7 @@
       const up = document.getElementById('trialUp').value;
       const down = document.getElementById('trialDown').value;
       const payload = {
-        up,
-        down,
-        sourceLabel,
+        up, down, sourceLabel,
         savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
       };
       localStorage.setItem('premarketTrial', JSON.stringify(payload));
@@ -212,15 +221,10 @@
       const text = (rawInput ?? document.getElementById('trialRawText').value || '').replace(/,/g, '');
       const upMatch = text.match(/(?:上漲|漲|adv)[^\d]{0,6}(\d{1,4})/i);
       const downMatch = text.match(/(?:下跌|跌|dec)[^\d]{0,6}(\d{1,4})/i);
-
       if (upMatch) document.getElementById('trialUp').value = upMatch[1];
       if (downMatch) document.getElementById('trialDown').value = downMatch[1];
-
-      if (upMatch || downMatch) {
-        saveTrial('文字快填');
-      } else {
-        alert('沒抓到漲跌數字，請直接手動輸入上漲／下跌家數。');
-      }
+      if (upMatch || downMatch) saveTrial('文字快填');
+      else alert('沒抓到漲跌數字，請直接手動輸入上漲／下跌家數。');
     }
 
     async function ocrTrialImage(input) {
@@ -236,11 +240,8 @@
         const downMatch = cleaned.match(/(?:下跌|跌|dec)[^\d]{0,6}(\d{1,4})/i);
         if (upMatch) document.getElementById('trialUp').value = upMatch[1];
         if (downMatch) document.getElementById('trialDown').value = downMatch[1];
-        if (upMatch || downMatch) {
-          saveTrial('截圖 OCR');
-        } else {
-          summary.textContent = '截圖已讀出文字，但未抓到漲跌家數，請手動確認後按儲存。';
-        }
+        if (upMatch || downMatch) saveTrial('截圖 OCR');
+        else summary.textContent = '截圖已讀出文字，但未抓到漲跌家數，請手動確認後按儲存。';
       } catch (e) {
         summary.textContent = '截圖辨識失敗，可改用 iPhone 捷徑複製文字後貼上。';
       } finally {
@@ -257,6 +258,40 @@
       loadData();
     }
 
+    function renderMaSpread(ma) {
+      const badge = document.getElementById('maSignalBadge');
+      const summary = document.getElementById('maSummary');
+      if (!ma || !ma.series) {
+        badge.textContent = '尚無均線資料';
+        summary.textContent = '請執行一次 Actions 更新 data.json';
+        return;
+      }
+      const clsMap = { healthy: 'down', warning: 'warn', choppy: 'muted', bearish: 'up' };
+      badge.className = `badge ${clsMap[ma.level] || 'muted'}`;
+      badge.textContent = ma.signal;
+      const deltaFmt = fmtSign(ma.delta_5d_pct);
+      summary.innerHTML = `SMA ${ma.fast_period}: <b>${ma.fast}</b> / SMA ${ma.slow_period}: <b>${ma.slow}</b> · 距離 <b>${ma.spread_pct}%</b>（5日變化 <span class="${deltaFmt.cls}">${deltaFmt.txt}%</span>）`;
+
+      if (maChart) maChart.destroy();
+      maChart = new Chart(document.getElementById('maChart'), {
+        type: 'line',
+        data: {
+          labels: ma.series.labels,
+          datasets: [
+            { label: `SMA ${ma.fast_period} (快線)`, data: ma.series.fast, borderColor: '#facc15', tension: 0.25, pointRadius: 0 },
+            { label: `SMA ${ma.slow_period} (慢線)`, data: ma.series.slow, borderColor: '#818cf8', tension: 0.25, pointRadius: 0 }
+          ]
+        },
+        options: { plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } } }
+      });
+    }
+
+    function maCell(info) {
+      if (!info) return '<span class="muted">--</span>';
+      const cls = info.level === 'warning' ? 'warn' : info.level === 'healthy' ? 'down' : 'muted';
+      return `<span class="${cls}">${info.spread_pct}%</span><div class="muted">${info.signal}</div>`;
+    }
+
     async function loadData() {
       renderTrial();
       try {
@@ -270,6 +305,9 @@
         const taiexEl = document.getElementById('taiexChange');
         taiexEl.className = ch.cls;
         taiexEl.textContent = `${ch.txt} (${d.taiex?.change_pct || 0}%)`;
+
+        const maData = d.ma_spread || {};
+        renderMaSpread(maData.taiex);
 
         const pm = d.premarket || {};
         renderQuote(pm.nasdaq, 'ndxClose', 'ndxMeta');
@@ -301,17 +339,17 @@
         (d.stocks || []).forEach(s => {
           fetched.add(s.code);
           const sc = fmtSign(s.change);
-          stockBody.innerHTML += `<tr><td>${s.code}</td><td>${s.name}</td><td>${s.close}</td><td class="${sc.cls}">${sc.txt}</td></tr>`;
+          stockBody.innerHTML += `<tr><td>${s.code}</td><td>${s.name}</td><td>${s.close}</td><td class="${sc.cls}">${sc.txt}</td><td>${maCell(maData.stocks?.[s.code])}</td></tr>`;
         });
         savedWatch.forEach(code => {
-          if (!fetched.has(code)) stockBody.innerHTML += `<tr><td>${code}</td><td>自選(待加入腳本)</td><td>--</td><td class="muted">--</td></tr>`;
+          if (!fetched.has(code)) stockBody.innerHTML += `<tr><td>${code}</td><td>自選(待加入腳本)</td><td>--</td><td class="muted">--</td><td class="muted">--</td></tr>`;
         });
 
         const etfBody = document.getElementById('etfBody');
         etfBody.innerHTML = '';
         (d.etfs || []).forEach(e => {
           const ec = fmtSign(e.change);
-          etfBody.innerHTML += `<tr><td>${e.code}</td><td>${e.name}</td><td>${e.close}</td><td class="${ec.cls}">${ec.txt}</td></tr>`;
+          etfBody.innerHTML += `<tr><td>${e.code}</td><td>${e.name}</td><td>${e.close}</td><td class="${ec.cls}">${ec.txt}</td><td>${maCell(maData.etfs?.[e.code])}</td></tr>`;
         });
       } catch (err) {
         document.getElementById('updateInfo').textContent = '尚未讀到 data.json';

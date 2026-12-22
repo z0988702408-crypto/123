@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
-      --up: #ef4444; --down: #22c55e; --accent: #38bdf8;
+      --up: #ef4444; --down: #22c55e; --accent: #38bdf8; --warn: #f59e0b;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
     body {
@@ -21,24 +21,25 @@
     }
     .container { max-width: 720px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
-    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
     .tab {
-      padding: 10px 8px; border-radius: 10px; border: 1px solid #334155;
-      background: var(--card); color: var(--text); font-size: 0.9rem; cursor: pointer;
+      padding: 10px 4px; border-radius: 10px; border: 1px solid #334155;
+      background: var(--card); color: var(--text); font-size: 0.82rem; cursor: pointer;
     }
     .tab.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 12px; }
     .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
-    .muted { color: var(--muted); font-size: 0.8rem; }
-    .price { font-size: 1.45rem; font-weight: 700; margin: 4px 0; }
-    .up { color: var(--up); } .down { color: var(--down); }
+    .muted { color: var(--muted); font-size: 0.78rem; }
+    .price { font-size: 1.4rem; font-weight: 700; margin: 4px 0; }
+    .up { color: var(--up); } .down { color: var(--down); } .warn { color: var(--warn); }
     .panel { display: none; } .panel.active { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { padding: 8px 4px; border-bottom: 1px solid #334155; text-align: left; }
-    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     input, button { padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); font-size: 16px; }
-    input { flex: 1; min-width: 0; }
+    input { flex: 1; min-width: 110px; }
     button.primary { background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; margin-top: 4px; background: #0f172a; }
   </style>
 </head>
 <body>
@@ -53,6 +54,7 @@
 
     <div class="tabs">
       <button class="tab active" data-tab="overview">大盤總覽</button>
+      <button class="tab" data-tab="premarket">開盤前</button>
       <button class="tab" data-tab="stocks">個股監測</button>
       <button class="tab" data-tab="etf">ETF 專區</button>
     </div>
@@ -74,6 +76,43 @@
       <div class="card">
         <div class="muted" style="margin-bottom:8px;">三大法人買賣超（億元）</div>
         <canvas id="instChart" height="170"></canvas>
+      </div>
+    </section>
+
+    <!-- 開盤前 4 步報告 -->
+    <section id="premarket" class="panel">
+      <div class="grid">
+        <div class="card" style="margin:0;">
+          <div class="muted">① 那斯達克</div>
+          <div class="price" id="ndxClose">--</div>
+          <div id="ndxMeta" class="muted">--</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">① 道瓊指數</div>
+          <div class="price" id="djiClose">--</div>
+          <div id="djiMeta" class="muted">--</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">② VIX 恐慌指數</div>
+          <div class="price" id="vixClose">--</div>
+          <div id="vixFlag" class="badge">參考線 20</div>
+          <div id="vixMeta" class="muted">--</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">④ 台指期夜盤</div>
+          <div class="price" id="nightClose">--</div>
+          <div id="nightMeta" class="muted">--</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="muted" style="margin-bottom:6px;">③ 盤前試撮上漲／下跌家數（看盤軟體手動填入）</div>
+        <div class="row">
+          <input id="trialUp" type="number" placeholder="上漲家數" />
+          <input id="trialDown" type="number" placeholder="下跌家數" />
+          <button class="primary" onclick="saveTrial()">儲存</button>
+        </div>
+        <div id="trialSummary" class="muted">尚未填入試撮家數</div>
       </div>
     </section>
 
@@ -117,9 +156,44 @@
     });
 
     function fmtSign(n) {
+      if (n === null || n === undefined || Number.isNaN(Number(n))) return { cls: 'muted', txt: '--' };
       if (n > 0) return { cls: 'up', txt: `+${n}` };
       if (n < 0) return { cls: 'down', txt: `${n}` };
       return { cls: 'muted', txt: '0' };
+    }
+
+    function renderQuote(item, priceId, metaId) {
+      const pEl = document.getElementById(priceId);
+      const mEl = document.getElementById(metaId);
+      if (!item || item.close === null || item.close === undefined) {
+        pEl.textContent = '--';
+        mEl.textContent = `${item?.time || '待更新'} · ${item?.source || ''}`;
+        return;
+      }
+      const ch = fmtSign(item.change);
+      pEl.textContent = Number(item.close).toLocaleString();
+      mEl.className = ch.cls;
+      mEl.textContent = `${ch.txt} (${item.change_pct ?? 0}%) · ${item.time} · ${item.source}`;
+    }
+
+    function saveTrial() {
+      const up = document.getElementById('trialUp').value;
+      const down = document.getElementById('trialDown').value;
+      const payload = { up, down, savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' }) };
+      localStorage.setItem('premarketTrial', JSON.stringify(payload));
+      renderTrial();
+    }
+
+    function renderTrial() {
+      const raw = JSON.parse(localStorage.getItem('premarketTrial') || 'null');
+      const el = document.getElementById('trialSummary');
+      if (!raw || (!raw.up && !raw.down)) {
+        el.textContent = '尚未填入試撮家數';
+        return;
+      }
+      document.getElementById('trialUp').value = raw.up || '';
+      document.getElementById('trialDown').value = raw.down || '';
+      el.innerHTML = `<span class="up">上漲 ${raw.up || 0}</span> / <span class="down">下跌 ${raw.down || 0}</span>（填入時間 ${raw.savedAt} · 來源：看盤軟體）`;
     }
 
     function addWatch() {
@@ -132,49 +206,58 @@
     }
 
     async function loadData() {
+      renderTrial();
       try {
         const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
         const d = await res.json();
 
         document.getElementById('updateInfo').textContent = `更新：${d.updated_at || '--'}`;
-        document.getElementById('taiexClose').textContent = Number(d.taiex.close || 0).toLocaleString();
-        document.getElementById('taiexDate').textContent = d.taiex.date || '--';
-        const ch = fmtSign(d.taiex.change || 0);
+        document.getElementById('taiexClose').textContent = Number(d.taiex?.close || 0).toLocaleString();
+        document.getElementById('taiexDate').textContent = d.taiex?.date || '--';
+        const ch = fmtSign(d.taiex?.change || 0);
         const taiexEl = document.getElementById('taiexChange');
         taiexEl.className = ch.cls;
-        taiexEl.textContent = `${ch.txt} (${d.taiex.change_pct || 0}%)`;
+        taiexEl.textContent = `${ch.txt} (${d.taiex?.change_pct || 0}%)`;
 
-        // 三大法人圖表
+        // 開盤前 4 步
+        const pm = d.premarket || {};
+        renderQuote(pm.nasdaq, 'ndxClose', 'ndxMeta');
+        renderQuote(pm.dow, 'djiClose', 'djiMeta');
+        renderQuote(pm.vix, 'vixClose', 'vixMeta');
+        renderQuote(pm.night_futures, 'nightClose', 'nightMeta');
+
+        const vixFlag = document.getElementById('vixFlag');
+        const vixVal = Number(pm.vix?.close);
+        if (!Number.isNaN(vixVal) && pm.vix?.close !== null) {
+          vixFlag.textContent = vixVal >= 20 ? `超過 20（波動偏高）` : `低於 20（相對平穩）`;
+          vixFlag.className = `badge ${vixVal >= 20 ? 'warn' : 'down'}`;
+        }
+
+        // 三大法人
         const inst = (d.institutional_investors || []).filter(i => !i.name.includes('合計'));
         if (instChart) instChart.destroy();
         instChart = new Chart(document.getElementById('instChart'), {
           type: 'bar',
           data: {
             labels: inst.map(i => i.name.replace('(不含外資自營商)', '')),
-            datasets: [{
-              data: inst.map(i => i.net_billion),
-              backgroundColor: inst.map(i => i.net_billion >= 0 ? '#ef4444' : '#22c55e')
-            }]
+            datasets: [{ data: inst.map(i => i.net_billion), backgroundColor: inst.map(i => i.net_billion >= 0 ? '#ef4444' : '#22c55e') }]
           },
           options: { plugins: { legend: { display: false } } }
         });
 
-        // 個股表格（合併 JSON 內與 localStorage 自選）
+        // 個股與 ETF
         const stockBody = document.getElementById('stockBody');
         stockBody.innerHTML = '';
-        const fetchedCodes = new Set();
+        const fetched = new Set();
         (d.stocks || []).forEach(s => {
-          fetchedCodes.add(s.code);
+          fetched.add(s.code);
           const sc = fmtSign(s.change);
           stockBody.innerHTML += `<tr><td>${s.code}</td><td>${s.name}</td><td>${s.close}</td><td class="${sc.cls}">${sc.txt}</td></tr>`;
         });
         savedWatch.forEach(code => {
-          if (!fetchedCodes.has(code)) {
-            stockBody.innerHTML += `<tr><td>${code}</td><td>自選(待加入腳本)</td><td>--</td><td class="muted">--</td></tr>`;
-          }
+          if (!fetched.has(code)) stockBody.innerHTML += `<tr><td>${code}</td><td>自選(待加入腳本)</td><td>--</td><td class="muted">--</td></tr>`;
         });
 
-        // ETF 表格
         const etfBody = document.getElementById('etfBody');
         etfBody.innerHTML = '';
         (d.etfs || []).forEach(e => {
@@ -182,10 +265,9 @@
           etfBody.innerHTML += `<tr><td>${e.code}</td><td>${e.name}</td><td>${e.close}</td><td class="${ec.cls}">${ec.txt}</td></tr>`;
         });
       } catch (err) {
-        document.getElementById('updateInfo').textContent = '尚未讀到 data.json（請先執行一次 Actions）';
+        document.getElementById('updateInfo').textContent = '尚未讀到 data.json';
       }
     }
-
     loadData();
   </script>
 </body>

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 21:18:47 CST",
+  "updated_at": "2026-12-22 22:40:53 CST",
   "taiex": {
     "name": "加權指數",
     "close": 39520.69,
@@ -1852,26 +1852,26 @@
   "premarket": {
     "nasdaq": {
       "name": "那斯達克",
-      "close": 25017.283,
-      "change": 1708.53,
-      "change_pct": 7.33,
-      "time": "2026-12-22 06:15",
+      "close": 24697.148,
+      "change": 1590.72,
+      "change_pct": 6.88,
+      "time": "2026-12-22 22:40",
       "source": "Yahoo Finance"
     },
     "dow": {
       "name": "道瓊",
-      "close": 49799.83,
-      "change": 1300.28,
-      "change_pct": 2.68,
-      "time": "2026-12-22 05:43",
+      "close": 49805.57,
+      "change": 2092.06,
+      "change_pct": 4.38,
+      "time": "2026-12-22 22:40",
       "source": "Yahoo Finance"
     },
     "vix": {
       "name": "VIX 恐慌指數",
-      "close": 18.05,
-      "change": -5.72,
-      "change_pct": -24.06,
-      "time": "2026-12-22 21:03",
+      "close": 17.54,
+      "change": -6.23,
+      "change_pct": -26.21,
+      "time": "2026-12-22 22:25",
       "source": "CBOE / Yahoo Finance"
     },
     "night_futures": {

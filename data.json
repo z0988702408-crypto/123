@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22 21:06:12 CST",
+  "updated_at": "2026-12-22 21:18:47 CST",
   "taiex": {
     "name": "加權指數",
     "close": 39520.69,
@@ -1860,18 +1860,18 @@
     },
     "dow": {
       "name": "道瓊",
-      "close": 49799.8,
-      "change": 1300.25,
+      "close": 49799.83,
+      "change": 1300.28,
       "change_pct": 2.68,
-      "time": "2026-12-22 05:00",
+      "time": "2026-12-22 05:43",
       "source": "Yahoo Finance"
     },
     "vix": {
       "name": "VIX 恐慌指數",
-      "close": 17.82,
-      "change": -5.95,
-      "change_pct": -25.03,
-      "time": "2026-12-22 20:51",
+      "close": 18.05,
+      "change": -5.72,
+      "change_pct": -24.06,
+      "time": "2026-12-22 21:03",
       "source": "CBOE / Yahoo Finance"
     },
     "night_futures": {

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="台股監測" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>台股監測儀表板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
+      --up: #ef4444; --down: #22c55e; --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 20px);
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tab {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid #334155;
+      background: var(--card); color: var(--text); font-size: 0.9rem; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .card { background: var(--card); border: 1px solid #334155; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+    .price { font-size: 1.45rem; font-weight: 700; margin: 4px 0; }
+    .up { color: var(--up); } .down { color: var(--down); }
+    .panel { display: none; } .panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 4px; border-bottom: 1px solid #334155; text-align: left; }
+    .row { display: flex; gap: 8px; margin-bottom: 10px; }
+    input, button { padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); font-size: 16px; }
+    input { flex: 1; min-width: 0; }
+    button.primary { background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h2 style="margin:0;font-size:1.25rem;">台股監測儀表板</h2>
+        <div class="muted" id="updateInfo">載入中...</div>
+      </div>
+      <button class="primary" style="font-size:0.85rem;padding:7px 12px;" onclick="loadData()">重整</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="overview">大盤總覽</button>
+      <button class="tab" data-tab="stocks">個股監測</button>
+      <button class="tab" data-tab="etf">ETF 專區</button>
+    </div>
+
+    <!-- 大盤總覽 -->
+    <section id="overview" class="panel active">
+      <div class="grid">
+        <div class="card" style="margin:0;">
+          <div class="muted">加權指數 (TAIEX)</div>
+          <div class="price" id="taiexClose">--</div>
+          <div id="taiexChange" class="muted">--</div>
+        </div>
+        <div class="card" style="margin:0;">
+          <div class="muted">資料日期</div>
+          <div class="price" id="taiexDate" style="font-size:1.15rem;">--</div>
+          <div class="muted">每日 22:00 自動更新</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="muted" style="margin-bottom:8px;">三大法人買賣超（億元）</div>
+        <canvas id="instChart" height="170"></canvas>
+      </div>
+    </section>
+
+    <!-- 個股監測 -->
+    <section id="stocks" class="panel">
+      <div class="card">
+        <div class="row">
+          <input id="stockInput" placeholder="新增追蹤代號（如 2330）" />
+          <button class="primary" onclick="addWatch()">新增</button>
+        </div>
+        <table>
+          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th></tr></thead>
+          <tbody id="stockBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ETF 專區 -->
+    <section id="etf" class="panel">
+      <div class="card">
+        <div class="muted" style="margin-bottom:6px;">追蹤 ETF 盤後行情</div>
+        <table>
+          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th></tr></thead>
+          <tbody id="etfBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let instChart = null;
+    const savedWatch = JSON.parse(localStorage.getItem('myWatch') || '[]');
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function fmtSign(n) {
+      if (n > 0) return { cls: 'up', txt: `+${n}` };
+      if (n < 0) return { cls: 'down', txt: `${n}` };
+      return { cls: 'muted', txt: '0' };
+    }
+
+    function addWatch() {
+      const code = document.getElementById('stockInput').value.trim().toUpperCase();
+      if (!code || savedWatch.includes(code)) return;
+      savedWatch.push(code);
+      localStorage.setItem('myWatch', JSON.stringify(savedWatch));
+      document.getElementById('stockInput').value = '';
+      loadData();
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
+        const d = await res.json();
+
+        document.getElementById('updateInfo').textContent = `更新：${d.updated_at || '--'}`;
+        document.getElementById('taiexClose').textContent = Number(d.taiex.close || 0).toLocaleString();
+        document.getElementById('taiexDate').textContent = d.taiex.date || '--';
+        const ch = fmtSign(d.taiex.change || 0);
+        const taiexEl = document.getElementById('taiexChange');
+        taiexEl.className = ch.cls;
+        taiexEl.textContent = `${ch.txt} (${d.taiex.change_pct || 0}%)`;
+
+        // 三大法人圖表
+        const inst = (d.institutional_investors || []).filter(i => !i.name.includes('合計'));
+        if (instChart) instChart.destroy();
+        instChart = new Chart(document.getElementById('instChart'), {
+          type: 'bar',
+          data: {
+            labels: inst.map(i => i.name.replace('(不含外資自營商)', '')),
+            datasets: [{
+              data: inst.map(i => i.net_billion),
+              backgroundColor: inst.map(i => i.net_billion >= 0 ? '#ef4444' : '#22c55e')
+            }]
+          },
+          options: { plugins: { legend: { display: false } } }
+        });
+
+        // 個股表格（合併 JSON 內與 localStorage 自選）
+        const stockBody = document.getElementById('stockBody');
+        stockBody.innerHTML = '';
+        const fetchedCodes = new Set();
+        (d.stocks || []).forEach(s => {
+          fetchedCodes.add(s.code);
+          const sc = fmtSign(s.change);
+          stockBody.innerHTML += `<tr><td>${s.code}</td><td>${s.name}</td><td>${s.close}</td><td class="${sc.cls}">${sc.txt}</td></tr>`;
+        });
+        savedWatch.forEach(code => {
+          if (!fetchedCodes.has(code)) {
+            stockBody.innerHTML += `<tr><td>${code}</td><td>自選(待加入腳本)</td><td>--</td><td class="muted">--</td></tr>`;
+          }
+        });
+
+        // ETF 表格
+        const etfBody = document.getElementById('etfBody');
+        etfBody.innerHTML = '';
+        (d.etfs || []).forEach(e => {
+          const ec = fmtSign(e.change);
+          etfBody.innerHTML += `<tr><td>${e.code}</td><td>${e.name}</td><td>${e.close}</td><td class="${ec.cls}">${ec.txt}</td></tr>`;
+        });
+      } catch (err) {
+        document.getElementById('updateInfo').textContent = '尚未讀到 data.json（請先執行一次 Actions）';
+      }
+    }
+
+    loadData();
+  </script>
+</body>
+</html>

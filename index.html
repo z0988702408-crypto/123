@@ -9,7 +9,6 @@
   <link rel="manifest" href="./manifest.json" />
   <title>台股監測儀表板</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8;
@@ -18,7 +17,7 @@
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 20px);
+      padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 24px);
     }
     .container { max-width: 760px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px; }
@@ -40,8 +39,10 @@
     input, select, button { padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: var(--text); font-size: 15px; }
     input, select { flex: 1; min-width: 110px; }
     button.primary { background: var(--accent); color: #0f172a; font-weight: 700; border: none; cursor: pointer; }
+    button.ghost { background: transparent; border-color: #475569; font-size: 0.78rem; padding: 4px 8px; }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; margin-top: 4px; background: #0f172a; }
     .tag { display: inline-block; padding: 2px 6px; margin: 1px; border-radius: 6px; background: #0f172a; color: #7dd3fc; font-size: 0.72rem; }
+    .chart-box { position: relative; height: 190px; }
   </style>
 </head>
 <body>
@@ -62,7 +63,6 @@
       <button class="tab" data-tab="etf">ETF</button>
     </div>
 
-    <!-- 大盤總覽 -->
     <section id="overview" class="panel active">
       <div class="grid">
         <div class="card" style="margin:0;">
@@ -82,15 +82,14 @@
           <span id="maSignalBadge" class="badge">待計算</span>
         </div>
         <div id="maSummary" class="muted" style="margin:6px 0 8px;">--</div>
-        <canvas id="maChart" height="150"></canvas>
+        <div class="chart-box"><canvas id="maChart"></canvas></div>
       </div>
       <div class="card">
         <div class="muted" style="margin-bottom:8px;">三大法人買賣超（億元）</div>
-        <canvas id="instChart" height="170"></canvas>
+        <div class="chart-box"><canvas id="instChart"></canvas></div>
       </div>
     </section>
 
-    <!-- 台股掃描（影片核心功能：全市場掃描、策略、族群、AI 提示詞） -->
     <section id="screener" class="panel">
       <div class="card">
         <div class="row">
@@ -109,53 +108,26 @@
       <div class="grid">
         <div class="card" style="margin:0;">
           <div class="muted" style="margin-bottom:6px;">族群強弱排行（前段）</div>
-          <table>
-            <thead><tr><th>族群</th><th>均幅</th><th>上漲率</th></tr></thead>
-            <tbody id="sectorTopBody"></tbody>
-          </table>
+          <table><thead><tr><th>族群</th><th>均幅</th><th>上漲率</th></tr></thead><tbody id="sectorTopBody"></tbody></table>
         </div>
         <div class="card" style="margin:0;">
           <div class="muted" style="margin-bottom:6px;">族群偏弱排行</div>
-          <table>
-            <thead><tr><th>族群</th><th>均幅</th><th>檔數</th></tr></thead>
-            <tbody id="sectorBotBody"></tbody>
-          </table>
+          <table><thead><tr><th>族群</th><th>均幅</th><th>檔數</th></tr></thead><tbody id="sectorBotBody"></tbody></table>
         </div>
       </div>
 
       <div class="card">
         <div class="muted" style="margin-bottom:6px;">盤後初篩清單（非買賣建議）</div>
-        <table>
-          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲幅</th><th>策略</th></tr></thead>
-          <tbody id="screenerBody"></tbody>
-        </table>
+        <table><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲幅</th><th>策略</th></tr></thead><tbody id="screenerBody"></tbody></table>
       </div>
     </section>
 
-    <!-- 開盤前 4 步報告 -->
     <section id="premarket" class="panel">
       <div class="grid">
-        <div class="card" style="margin:0;">
-          <div class="muted">① 那斯達克</div>
-          <div class="price" id="ndxClose">--</div>
-          <div id="ndxMeta" class="muted">--</div>
-        </div>
-        <div class="card" style="margin:0;">
-          <div class="muted">① 道瓊指數</div>
-          <div class="price" id="djiClose">--</div>
-          <div id="djiMeta" class="muted">--</div>
-        </div>
-        <div class="card" style="margin:0;">
-          <div class="muted">② VIX 恐慌指數</div>
-          <div class="price" id="vixClose">--</div>
-          <div id="vixFlag" class="badge">參考線 20</div>
-          <div id="vixMeta" class="muted">--</div>
-        </div>
-        <div class="card" style="margin:0;">
-          <div class="muted">④ 台指期夜盤</div>
-          <div class="price" id="nightClose">--</div>
-          <div id="nightMeta" class="muted">--</div>
-        </div>
+        <div class="card" style="margin:0;"><div class="muted">① 那斯達克</div><div class="price" id="ndxClose">--</div><div id="ndxMeta" class="muted">--</div></div>
+        <div class="card" style="margin:0;"><div class="muted">① 道瓊指數</div><div class="price" id="djiClose">--</div><div id="djiMeta" class="muted">--</div></div>
+        <div class="card" style="margin:0;"><div class="muted">② VIX 恐慌指數</div><div class="price" id="vixClose">--</div><div id="vixFlag" class="badge">參考線 20</div><div id="vixMeta" class="muted">--</div></div>
+        <div class="card" style="margin:0;"><div class="muted">④ 台指期夜盤</div><div class="price" id="nightClose">--</div><div id="nightMeta" class="muted">--</div></div>
       </div>
       <div class="card">
         <div class="muted" style="margin-bottom:6px;">③ 盤前試撮上漲／下跌家數</div>
@@ -174,35 +146,27 @@
       </div>
     </section>
 
-    <!-- 個股監測 -->
     <section id="stocks" class="panel">
       <div class="card">
         <div class="row">
           <input id="stockInput" placeholder="新增追蹤代號（如 2330）" />
           <button class="primary" onclick="addWatch()">新增</button>
         </div>
-        <table>
-          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th></tr></thead>
-          <tbody id="stockBody"></tbody>
-        </table>
+        <table><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th><th></th></tr></thead><tbody id="stockBody"></tbody></table>
       </div>
     </section>
 
-    <!-- ETF 專區 -->
     <section id="etf" class="panel">
       <div class="card">
         <div class="muted" style="margin-bottom:6px;">追蹤 ETF 盤後行情</div>
-        <table>
-          <thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th></tr></thead>
-          <tbody id="etfBody"></tbody>
-        </table>
+        <table><thead><tr><th>代號</th><th>名稱</th><th>收盤</th><th>漲跌</th><th>均線距離</th></tr></thead><tbody id="etfBody"></tbody></table>
       </div>
     </section>
   </div>
 
   <script>
-    let instChart = null, maChart = null, latestData = null;
-    const savedWatch = JSON.parse(localStorage.getItem('myWatch') || '[]');
+    let instChart = null, maChart = null, latestData = null, tesseractPromise = null;
+    let savedWatch = JSON.parse(localStorage.getItem('myWatch') || '[]');
 
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -215,8 +179,9 @@
 
     function fmtSign(n) {
       if (n === null || n === undefined || Number.isNaN(Number(n))) return { cls: 'muted', txt: '--' };
-      if (n > 0) return { cls: 'up', txt: `+${n}` };
-      if (n < 0) return { cls: 'down', txt: `${n}` };
+      const num = Number(n);
+      if (num > 0) return { cls: 'up', txt: `+${num}` };
+      if (num < 0) return { cls: 'down', txt: `${num}` };
       return { cls: 'muted', txt: '0' };
     }
 
@@ -233,11 +198,16 @@
       mEl.textContent = `${ch.txt} (${item.change_pct ?? 0}%) · ${item.time} · ${item.source}`;
     }
 
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
     function saveTrial(sourceLabel = '看盤軟體') {
       const up = document.getElementById('trialUp').value;
       const down = document.getElementById('trialDown').value;
       localStorage.setItem('premarketTrial', JSON.stringify({
-        up, down, sourceLabel,
+        date: todayKey(), up, down, sourceLabel,
         savedAt: new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit' })
       }));
       renderTrial();
@@ -249,7 +219,7 @@
       if (!raw || (!raw.up && !raw.down)) { el.textContent = '尚未填入試撮家數'; return; }
       document.getElementById('trialUp').value = raw.up || '';
       document.getElementById('trialDown').value = raw.down || '';
-      el.innerHTML = `<span class="up">上漲 ${raw.up || 0}</span> / <span class="down">下跌 ${raw.down || 0}</span>（${raw.savedAt} · ${raw.sourceLabel || '看盤軟體'}）`;
+      el.innerHTML = `<span class="up">上漲 ${raw.up || 0}</span> / <span class="down">下跌 ${raw.down || 0}</span>（${raw.date || ''} ${raw.savedAt} · ${raw.sourceLabel || '看盤軟體'}）`;
     }
 
     function parseTrialText(rawInput) {
@@ -262,13 +232,28 @@
       else alert('沒抓到漲跌數字，請直接手動輸入。');
     }
 
+    function loadTesseract() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (!tesseractPromise) {
+        tesseractPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          s.onload = () => resolve(window.Tesseract);
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      return tesseractPromise;
+    }
+
     async function ocrTrialImage(input) {
       const file = input.files?.[0];
       if (!file) return;
       const summary = document.getElementById('trialSummary');
-      summary.textContent = '正在辨識截圖數字...';
+      summary.textContent = '載入辨識模組並分析截圖...';
       try {
-        const { data } = await Tesseract.recognize(file, 'chi_tra+eng');
+        const T = await loadTesseract();
+        const { data } = await T.recognize(file, 'chi_tra+eng');
         const cleaned = data.text.replace(/\s+/g, ' ').trim();
         document.getElementById('trialRawText').value = cleaned;
         parseTrialText(cleaned);
@@ -285,7 +270,13 @@
       savedWatch.push(code);
       localStorage.setItem('myWatch', JSON.stringify(savedWatch));
       document.getElementById('stockInput').value = '';
-      loadData();
+      if (latestData) renderTables(latestData);
+    }
+
+    function removeWatch(code) {
+      savedWatch = savedWatch.filter(c => c !== code);
+      localStorage.setItem('myWatch', JSON.stringify(savedWatch));
+      if (latestData) renderTables(latestData);
     }
 
     function renderMaSpread(ma) {
@@ -306,7 +297,7 @@
             { label: `SMA ${ma.slow_period}`, data: ma.series.slow, borderColor: '#818cf8', tension: 0.25, pointRadius: 0 }
           ]
         },
-        options: { plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } } }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#cbd5e1', boxWidth: 12 } } } }
       });
     }
 
@@ -324,25 +315,82 @@
       document.getElementById('screenerStats').textContent = `已掃描台股：${sc.scanned_count || 0} 檔 · 符合篩選：${list.length} 檔`;
 
       const topBody = document.getElementById('sectorTopBody');
-      topBody.innerHTML = '';
+      topBody.replaceChildren();
       (sc.sectors_top || []).forEach(s => {
         const c = fmtSign(s.avg_chg_pct);
-        topBody.innerHTML += `<tr><td>${s.sector}</td><td class="${c.cls}">${c.txt}%</td><td>${s.up_ratio}%</td></tr>`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td></td><td class="${c.cls}"></td><td></td>`;
+        tr.children[0].textContent = s.sector;
+        tr.children[1].textContent = `${c.txt}%`;
+        tr.children[2].textContent = `${s.up_ratio}%`;
+        topBody.appendChild(tr);
       });
 
       const botBody = document.getElementById('sectorBotBody');
-      botBody.innerHTML = '';
+      botBody.replaceChildren();
       (sc.sectors_bottom || []).forEach(s => {
         const c = fmtSign(s.avg_chg_pct);
-        botBody.innerHTML += `<tr><td>${s.sector}</td><td class="${c.cls}">${c.txt}%</td><td>${s.count}</td></tr>`;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td></td><td class="${c.cls}"></td><td></td>`;
+        tr.children[0].textContent = s.sector;
+        tr.children[1].textContent = `${c.txt}%`;
+        tr.children[2].textContent = String(s.count);
+        botBody.appendChild(tr);
       });
 
       const body = document.getElementById('screenerBody');
-      body.innerHTML = '';
+      body.replaceChildren();
       list.slice(0, 30).forEach(item => {
         const c = fmtSign(item.change_pct);
-        const tags = (item.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
-        body.innerHTML += `<tr><td>${item.code}</td><td>${item.name}</td><td>${item.close}</td><td class="${c.cls}">${c.txt}%</td><td>${tags}</td></tr>`;
+        const tr = document.createElement('tr');
+        const tagsHtml = (item.tags || []).map(t => `<span class="tag">${t.replace(/[<>&]/g, '')}</span>`).join('');
+        tr.innerHTML = `<td></td><td></td><td></td><td class="${c.cls}"></td><td>${tagsHtml}</td>`;
+        tr.children[0].textContent = item.code;
+        tr.children[1].textContent = item.name;
+        tr.children[2].textContent = String(item.close);
+        tr.children[3].textContent = `${c.txt}%`;
+        body.appendChild(tr);
+      });
+    }
+
+    function renderTables(d) {
+      const maData = d.ma_spread || {};
+      const stockBody = document.getElementById('stockBody');
+      stockBody.replaceChildren();
+      const fetched = new Set();
+
+      (d.stocks || []).forEach(s => {
+        fetched.add(s.code);
+        const sc = fmtSign(s.change);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td></td><td></td><td></td><td class="${sc.cls}"></td><td>${maCell(maData.stocks?.[s.code])}</td><td></td>`;
+        tr.children[0].textContent = s.code;
+        tr.children[1].textContent = s.name;
+        tr.children[2].textContent = String(s.close);
+        tr.children[3].textContent = sc.txt;
+        stockBody.appendChild(tr);
+      });
+
+      savedWatch.forEach(code => {
+        if (fetched.has(code)) return;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td></td><td>自選</td><td>--</td><td class="muted">--</td><td class="muted">--</td><td><button class="ghost" type="button">移除</button></td>`;
+        tr.children[0].textContent = code;
+        tr.children[5].firstChild.addEventListener('click', () => removeWatch(code));
+        stockBody.appendChild(tr);
+      });
+
+      const etfBody = document.getElementById('etfBody');
+      etfBody.replaceChildren();
+      (d.etfs || []).forEach(e => {
+        const ec = fmtSign(e.change);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td></td><td></td><td></td><td class="${ec.cls}"></td><td>${maCell(maData.etfs?.[e.code])}</td>`;
+        tr.children[0].textContent = e.code;
+        tr.children[1].textContent = e.name;
+        tr.children[2].textContent = String(e.close);
+        tr.children[3].textContent = ec.txt;
+        etfBody.appendChild(tr);
       });
     }
 
@@ -351,7 +399,7 @@
       if (!sc) return;
       const topList = (sc.candidates || []).slice(0, 20).map(x => `${x.code} ${x.name}(${x.change_pct}%, ${x.tags.join('/')})`).join('、');
       const prompt = `以下是我今天台股盤後初篩結果（大盤分數 ${sc.market_score}/100，共掃描 ${sc.scanned_count} 檔）：${topList}。請幫我整理族群焦點、哪些標的量價結構較值得續盯、以及隔日風險觀察點（不要給單一買賣指令）。`;
-      navigator.clipboard?.writeText(prompt).then(() => alert('已複製 AI 問答稿，可直接貼到 Claude / 對話視窗！'));
+      navigator.clipboard?.writeText(prompt).then(() => alert('已複製 AI 問答稿，可直接貼到對話視窗！'));
     }
 
     async function loadData() {
@@ -372,9 +420,9 @@
         document.getElementById('marketScore').textContent = score === '--' ? '--' : `${score} / 100`;
         document.getElementById('scanMeta').textContent = `掃描 ${d.screener?.scanned_count || 0} 檔`;
 
-        const maData = d.ma_spread || {};
-        renderMaSpread(maData.taiex);
+        renderMaSpread(d.ma_spread?.taiex);
         renderScreener();
+        renderTables(d);
 
         const pm = d.premarket || {};
         renderQuote(pm.nasdaq, 'ndxClose', 'ndxMeta');
@@ -397,26 +445,7 @@
             labels: inst.map(i => i.name.replace('(不含外資自營商)', '')),
             datasets: [{ data: inst.map(i => i.net_billion), backgroundColor: inst.map(i => i.net_billion >= 0 ? '#ef4444' : '#22c55e') }]
           },
-          options: { plugins: { legend: { display: false } } }
-        });
-
-        const stockBody = document.getElementById('stockBody');
-        stockBody.innerHTML = '';
-        const fetched = new Set();
-        (d.stocks || []).forEach(s => {
-          fetched.add(s.code);
-          const sc = fmtSign(s.change);
-          stockBody.innerHTML += `<tr><td>${s.code}</td><td>${s.name}</td><td>${s.close}</td><td class="${sc.cls}">${sc.txt}</td><td>${maCell(maData.stocks?.[s.code])}</td></tr>`;
-        });
-        savedWatch.forEach(code => {
-          if (!fetched.has(code)) stockBody.innerHTML += `<tr><td>${code}</td><td>自選</td><td>--</td><td class="muted">--</td><td class="muted">--</td></tr>`;
-        });
-
-        const etfBody = document.getElementById('etfBody');
-        etfBody.innerHTML = '';
-        (d.etfs || []).forEach(e => {
-          const ec = fmtSign(e.change);
-          etfBody.innerHTML += `<tr><td>${e.code}</td><td>${e.name}</td><td>${e.close}</td><td class="${ec.cls}">${ec.txt}</td><td>${maCell(maData.etfs?.[e.code])}</td></tr>`;
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
         });
       } catch (err) {
         document.getElementById('updateInfo').textContent = '尚未讀到 data.json';

@@ -2,8 +2,8 @@ name: Update TW Stock & ETF Data
 
 on:
   schedule:
-    # UTC 14:00 = 台灣時間 (UTC+8) 22:00，週一至週五執行
-    - cron: "0 14 * * 1-5"
+    - cron: "45 0 * * 1-5"   # 台灣 08:45 開盤前
+    - cron: "0 14 * * 1-5"    # 台灣 22:00 盤後
   workflow_dispatch:
 
 permissions:

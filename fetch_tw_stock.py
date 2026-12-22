@@ -97,7 +97,6 @@ def get_institutional_investors():
         return []
 
 def parse_taifex_rows(rows):
-    """篩選近月 TX（排除跨月價差單 '/' 與成交量為 0 的遠月）"""
     tx_rows = []
     for r in rows:
         contract = str(r.get("契約") or r.get("Contract") or "").strip()
@@ -120,7 +119,6 @@ def parse_taifex_rows(rows):
 
     if not tx_rows:
         return None
-    # 優先挑有成交量且到期月最早的近月合約
     active = [x for x in tx_rows if x[1] > 0]
     pool = active if active else tx_rows
     pool.sort(key=lambda x: x[0])
@@ -128,34 +126,27 @@ def parse_taifex_rows(rows):
     return {"month": month, "close": close, "change": change, "change_pct": change_pct}
 
 def get_taifex_night_futures(prev_night):
-    """方案 1：期交所 OpenAPI / 盤後交易行情（marketCode=1）補齊 TX 夜盤"""
     tw_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
     stamp = tw_now.strftime("%Y-%m-%d %H:%M")
 
-    # 1) 嘗試期交所 OpenAPI 期貨每日行情端點
-    openapi_urls = [
-        "https://openapi.taifex.com.tw/v1/DailyMarketReportFut",
-    ]
-    for url in openapi_urls:
-        try:
-            resp = requests.get(url, headers=HEADERS, timeout=15)
-            resp.raise_for_status()
-            data = resp.json()
-            if isinstance(data, list):
-                parsed = parse_taifex_rows(data)
-                if parsed:
-                    return {
-                        "name": f"台指期夜盤 ({parsed['month']})",
-                        "close": parsed["close"],
-                        "change": parsed["change"],
-                        "change_pct": parsed["change_pct"],
-                        "time": stamp,
-                        "source": "TAIFEX OpenAPI（盤後歸檔）",
-                    }
-        except Exception as e:
-            print(f"[WARN] TAIFEX OpenAPI 失敗: {e}")
+    try:
+        resp = requests.get("https://openapi.taifex.com.tw/v1/DailyMarketReportFut", headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        data = resp.json()
+        if isinstance(data, list):
+            parsed = parse_taifex_rows(data)
+            if parsed:
+                return {
+                    "name": f"台指期夜盤 ({parsed['month']})",
+                    "close": parsed["close"],
+                    "change": parsed["change"],
+                    "change_pct": parsed["change_pct"],
+                    "time": stamp,
+                    "source": "TAIFEX OpenAPI（盤後歸檔）",
+                }
+    except Exception as e:
+        print(f"[WARN] TAIFEX OpenAPI 失敗: {e}")
 
-    # 2) 備援：期交所盤後交易時段行情表（marketCode=1）
     try:
         import pandas as pd
         excel_url = "https://www.taifex.com.tw/cht/3/futDailyMarketExcel?marketCode=1"
@@ -165,8 +156,7 @@ def get_taifex_night_futures(prev_night):
         for df in tables:
             cols = [str(c).strip() for c in df.columns]
             if "契約" in cols and "最後成交價" in cols:
-                rows = df.to_dict(orient="records")
-                parsed = parse_taifex_rows(rows)
+                parsed = parse_taifex_rows(df.to_dict(orient="records"))
                 if parsed:
                     return {
                         "name": f"台指期夜盤 ({parsed['month']})",
@@ -179,12 +169,8 @@ def get_taifex_night_futures(prev_night):
     except Exception as e:
         print(f"[WARN] TAIFEX marketCode=1 抓取失敗: {e}")
 
-    # 3) 若當下被擋或休市，保留前次有效夜盤紀錄並標註狀態
     if prev_night:
-        return {
-            **prev_night,
-            "source": f"{prev_night.get('source', 'TAIFEX')}（沿用前次歸檔）",
-        }
+        return {**prev_night, "source": f"{prev_night.get('source', 'TAIFEX')}（沿用前次歸檔）"}
 
     return {
         "name": "台指期夜盤",
@@ -211,16 +197,87 @@ def fetch_yahoo_quote(symbol: str, label: str, source_note: str):
             if ts else "最新"
         )
         return {
-            "name": label,
-            "close": close,
-            "change": change,
-            "change_pct": change_pct,
-            "time": dt_str,
-            "source": source_note,
+            "name": label, "close": close, "change": change,
+            "change_pct": change_pct, "time": dt_str, "source": source_note,
         }
     except Exception as e:
         print(f"[WARN] {label} 抓取失敗: {e}")
         return {"name": label, "close": None, "change": None, "change_pct": None, "time": "待更新", "source": source_note}
+
+def calc_ma_spread(symbol: str, fast_period: int = 30, slow_period: int = 90):
+    """計算日線 SMA 快慢線距離與收斂警示（影片邏輯：SMA 30 vs SMA 90）"""
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1y&interval=1d"
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        res = resp.json()["chart"]["result"][0]
+        timestamps = res.get("timestamp") or []
+        closes_raw = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
+        closes = [float(c) for c in closes_raw if c is not None]
+        if len(closes) < slow_period + 5:
+            return None
+
+        def sma_series(arr, n):
+            out = [None] * len(arr)
+            for i in range(n - 1, len(arr)):
+                out[i] = sum(arr[i - n + 1:i + 1]) / n
+            return out
+
+        fast = sma_series(closes, fast_period)
+        slow = sma_series(closes, slow_period)
+
+        # 取最近 30 根有 slow 的序列畫圖
+        labels, fast_plot, slow_plot, spread_pct_series = [], [], [], []
+        start_idx = max(slow_period - 1, len(closes) - 30)
+        for i in range(start_idx, len(closes)):
+            ts = timestamps[i] if i < len(timestamps) else None
+            dt = (
+                datetime.datetime.fromtimestamp(ts, datetime.timezone(datetime.timedelta(hours=8))).strftime("%m/%d")
+                if ts else str(i)
+            )
+            labels.append(dt)
+            fast_plot.append(round(fast[i], 2))
+            slow_plot.append(round(slow[i], 2))
+            spread_pct_series.append(round((fast[i] - slow[i]) / slow[i] * 100, 2))
+
+        latest_fast = fast_plot[-1]
+        latest_slow = slow_plot[-1]
+        prev_spread = spread_pct_series[-6] if len(spread_pct_series) >= 6 else spread_pct_series[0]
+        curr_spread = spread_pct_series[-1]
+        delta_spread = round(curr_spread - prev_spread, 2)
+
+        if abs(curr_spread) < 1.2:
+            signal = "盤整纏繞（不適用）"
+            level = "choppy"
+        elif curr_spread > 0 and delta_spread <= -1.0:
+            signal = "距離明顯縮小（提高警覺）"
+            level = "warning"
+        elif curr_spread > 0:
+            signal = "多頭健康（快線在上）"
+            level = "healthy"
+        else:
+            signal = "空頭／慢線在上"
+            level = "bearish"
+
+        return {
+            "fast_period": fast_period,
+            "slow_period": slow_period,
+            "fast": latest_fast,
+            "slow": latest_slow,
+            "spread_pct": curr_spread,
+            "delta_5d_pct": delta_spread,
+            "signal": signal,
+            "level": level,
+            "series": {
+                "labels": labels,
+                "fast": fast_plot,
+                "slow": slow_plot,
+                "spread_pct": spread_pct_series,
+            },
+        }
+    except Exception as e:
+        print(f"[WARN] 均線距離計算失敗 ({symbol}): {e}")
+        return None
 
 def main():
     out_path = Path("data.json")
@@ -236,12 +293,19 @@ def main():
     dow = fetch_yahoo_quote("^DJI", "道瓊", "Yahoo Finance")
     vix = fetch_yahoo_quote("^VIX", "VIX 恐慌指數", "CBOE / Yahoo Finance")
 
+    ma_spread = {
+        "taiex": calc_ma_spread("^TWII", 30, 90),
+        "stocks": {c: calc_ma_spread(f"{c}.TW", 30, 90) for c in WATCH_STOCKS},
+        "etfs": {c: calc_ma_spread(f"{c}.TW", 30, 90) for c in WATCH_ETFS},
+    }
+
     output = {
         "updated_at": tw_now.strftime("%Y-%m-%d %H:%M:%S CST"),
         "taiex": taiex,
         "institutional_investors": institutions,
         "stocks": stocks,
         "etfs": etfs,
+        "ma_spread": ma_spread,
         "premarket": {
             "nasdaq": nasdaq,
             "dow": dow,

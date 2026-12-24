@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-23 22:42:47 CST",
+  "updated_at": "2026-12-24 09:46:02 CST",
   "taiex": {
     "name": "加權指數",
-    "close": 38667.49,
-    "change": 853.2,
-    "change_pct": -2.16,
-    "date": "1151222"
+    "close": 37271.13,
+    "change": 1396.36,
+    "change_pct": -3.61,
+    "date": "1151223"
   },
   "institutional_investors": [
     {
@@ -37,79 +37,78 @@
     {
       "code": "2317",
       "name": "鴻海",
-      "close": 225.5,
-      "change": -2.5,
-      "volume": 28733769,
-      "open": 227.0,
-      "high": 228.0,
-      "low": 223.0
+      "close": 219.5,
+      "change": -6.0,
+      "volume": 29075069,
+      "open": 224.5,
+      "high": 225.5,
+      "low": 218.0
     },
     {
       "code": "2330",
       "name": "台積電",
-      "close": 2145.0,
-      "change": -50.0,
-      "volume": 23705444,
-      "open": 2165.0,
-      "high": 2180.0,
-      "low": 2135.0
+      "close": 2065.0,
+      "change": -80.0,
+      "volume": 26016548,
+      "open": 2125.0,
+      "high": 2135.0,
+      "low": 2060.0
     },
     {
       "code": "2454",
       "name": "聯發科",
-      "close": 3730.0,
-      "change": -100.0,
-      "volume": 8101730,
-      "open": 3830.0,
-      "high": 3900.0,
-      "low": 3720.0
+      "close": 3510.0,
+      "change": -220.0,
+      "volume": 8788093,
+      "open": 3730.0,
+      "high": 3760.0,
+      "low": 3505.0
     }
   ],
   "etfs": [
     {
       "code": "0050",
       "name": "元大台灣50",
-      "close": 90.45,
-      "change": -2.7,
-      "volume": 98901290,
-      "open": 91.95,
-      "high": 92.75,
-      "low": 90.35
+      "close": 87.05,
+      "change": -3.4,
+      "volume": 181737995,
+      "open": 89.95,
+      "high": 90.2,
+      "low": 87.05
     },
     {
       "code": "0056",
       "name": "元大高股息",
-      "close": 45.23,
-      "change": -0.69,
-      "volume": 30726335,
-      "open": 45.68,
-      "high": 46.1,
-      "low": 45.15
+      "close": 44.32,
+      "change": -0.91,
+      "volume": 44230182,
+      "open": 45.25,
+      "high": 45.33,
+      "low": 44.25
     },
     {
       "code": "00878",
       "name": "國泰永續高股息",
-      "close": 27.97,
-      "change": -0.3,
-      "volume": 29320308,
-      "open": 28.22,
-      "high": 28.44,
-      "low": 27.97
+      "close": 27.45,
+      "change": -0.52,
+      "volume": 46078643,
+      "open": 28.0,
+      "high": 28.07,
+      "low": 27.38
     }
   ],
   "ma_spread": {
     "taiex": {
       "fast_period": 30,
       "slow_period": 90,
-      "fast": 39433.44,
-      "slow": 44024.9,
-      "spread_pct": -10.43,
-      "delta_5d_pct": -0.63,
+      "fast": 39264.77,
+      "slow": 43954.67,
+      "spread_pct": -10.67,
+      "delta_5d_pct": -0.59,
       "signal": "空頭／慢線在上",
       "level": "bearish",
       "series": {
         "labels": [
-          "11/11",
           "11/12",
           "11/13",
           "11/16",
@@ -138,10 +137,10 @@
           "12/17",
           "12/18",
           "12/21",
-          "12/23"
+          "12/22",
+          "12/24"
         ],
         "fast": [
-          46375.68,
           46211.26,
           46079.36,
           45849.36,
@@ -170,10 +169,10 @@
           39728.31,
           39686.17,
           39614.8,
-          39433.44
+          39479.99,
+          39264.77
         ],
         "slow": [
-          45662.04,
           45618.41,
           45584.31,
           45520.52,
@@ -202,10 +201,10 @@
           44236.52,
           44172.21,
           44112.12,
-          44024.9
+          44040.41,
+          43954.67
         ],
         "spread_pct": [
-          1.56,
           1.3,
           1.09,
           0.72,
@@ -234,7 +233,8 @@
           -10.19,
           -10.16,
           -10.2,
-          -10.43
+          -10.36,
+          -10.67
         ]
       }
     },
@@ -242,15 +242,14 @@
       "2330": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 2157.67,
-        "slow": 2330.33,
-        "spread_pct": -7.41,
-        "delta_5d_pct": -0.35,
+        "fast": 2150.0,
+        "slow": 2327.17,
+        "spread_pct": -7.61,
+        "delta_5d_pct": -0.46,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
           "labels": [
-            "11/12",
             "11/13",
             "11/16",
             "11/17",
@@ -279,10 +278,10 @@
             "12/18",
             "12/21",
             "12/22",
-            "12/23"
+            "12/23",
+            "12/24"
           ],
           "fast": [
-            2410.17,
             2405.83,
             2396.0,
             2385.0,
@@ -311,10 +310,10 @@
             2174.67,
             2173.33,
             2168.67,
-            2157.67
+            2157.67,
+            2150.0
           ],
           "slow": [
-            2404.72,
             2403.67,
             2400.94,
             2397.94,
@@ -343,10 +342,10 @@
             2339.67,
             2337.44,
             2334.44,
-            2330.33
+            2330.33,
+            2327.17
           ],
           "spread_pct": [
-            0.23,
             0.09,
             -0.21,
             -0.54,
@@ -375,22 +374,22 @@
             -7.05,
             -7.02,
             -7.1,
-            -7.41
+            -7.41,
+            -7.61
           ]
         }
       },
       "2454": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 3743.83,
-        "slow": 4122.06,
-        "spread_pct": -9.18,
-        "delta_5d_pct": 0.37,
+        "fast": 3735.17,
+        "slow": 4115.17,
+        "spread_pct": -9.23,
+        "delta_5d_pct": 0.13,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
           "labels": [
-            "11/12",
             "11/13",
             "11/16",
             "11/17",
@@ -419,10 +418,10 @@
             "12/18",
             "12/21",
             "12/22",
-            "12/23"
+            "12/23",
+            "12/24"
           ],
           "fast": [
-            4225.83,
             4199.17,
             4159.67,
             4122.67,
@@ -451,10 +450,10 @@
             3759.67,
             3763.17,
             3759.83,
-            3743.83
+            3743.83,
+            3735.17
           ],
           "slow": [
-            4136.89,
             4136.06,
             4132.39,
             4130.28,
@@ -483,10 +482,10 @@
             4135.28,
             4133.17,
             4130.0,
-            4122.06
+            4122.06,
+            4115.17
           ],
           "spread_pct": [
-            2.15,
             1.53,
             0.66,
             -0.18,
@@ -515,22 +514,22 @@
             -9.08,
             -8.95,
             -8.96,
-            -9.18
+            -9.18,
+            -9.23
           ]
         }
       },
       "2317": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 219.25,
-        "slow": 238.33,
-        "spread_pct": -8.0,
-        "delta_5d_pct": -0.09,
+        "fast": 218.57,
+        "slow": 237.88,
+        "spread_pct": -8.12,
+        "delta_5d_pct": -0.13,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
           "labels": [
-            "11/12",
             "11/13",
             "11/16",
             "11/17",
@@ -559,10 +558,10 @@
             "12/18",
             "12/21",
             "12/22",
-            "12/23"
+            "12/23",
+            "12/24"
           ],
           "fast": [
-            245.02,
             244.67,
             243.48,
             242.42,
@@ -591,10 +590,10 @@
             220.9,
             220.53,
             220.0,
-            219.25
+            219.25,
+            218.57
           ],
           "slow": [
-            247.66,
             247.67,
             247.41,
             247.21,
@@ -623,10 +622,10 @@
             239.68,
             239.29,
             238.8,
-            238.33
+            238.33,
+            237.88
           ],
           "spread_pct": [
-            -1.07,
             -1.21,
             -1.59,
             -1.94,
@@ -655,7 +654,8 @@
             -7.84,
             -7.84,
             -7.87,
-            -8.0
+            -8.0,
+            -8.12
           ]
         }
       }
@@ -664,10 +664,10 @@
       "0050": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 92.61,
-        "slow": 102.62,
-        "spread_pct": -9.75,
-        "delta_5d_pct": -0.64,
+        "fast": 92.67,
+        "slow": 102.64,
+        "spread_pct": -9.71,
+        "delta_5d_pct": -0.6,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -701,7 +701,7 @@
             "12/17",
             "12/18",
             "12/22",
-            "12/23"
+            "12/24"
           ],
           "fast": [
             107.67,
@@ -733,7 +733,7 @@
             93.35,
             93.27,
             93.04,
-            92.61
+            92.67
           ],
           "slow": [
             106.15,
@@ -765,7 +765,7 @@
             103.14,
             102.98,
             102.82,
-            102.62
+            102.64
           ],
           "spread_pct": [
             1.42,
@@ -797,7 +797,7 @@
             -9.49,
             -9.43,
             -9.52,
-            -9.75
+            -9.71
           ]
         }
       },
@@ -806,8 +806,8 @@
         "slow_period": 90,
         "fast": 47.37,
         "slow": 52.77,
-        "spread_pct": -10.24,
-        "delta_5d_pct": -1.5,
+        "spread_pct": -10.23,
+        "delta_5d_pct": -1.49,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -841,7 +841,7 @@
             "12/17",
             "12/18",
             "12/22",
-            "12/23"
+            "12/24"
           ],
           "fast": [
             56.27,
@@ -937,7 +937,7 @@
             -9.45,
             -9.62,
             -9.89,
-            -10.24
+            -10.23
           ]
         }
       },
@@ -945,9 +945,9 @@
         "fast_period": 30,
         "slow_period": 90,
         "fast": 29.33,
-        "slow": 32.58,
-        "spread_pct": -10.0,
-        "delta_5d_pct": -1.82,
+        "slow": 32.59,
+        "spread_pct": -9.98,
+        "delta_5d_pct": -1.8,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -981,7 +981,7 @@
             "12/17",
             "12/18",
             "12/22",
-            "12/23"
+            "12/24"
           ],
           "fast": [
             34.68,
@@ -1045,7 +1045,7 @@
             32.78,
             32.71,
             32.65,
-            32.58
+            32.59
           ],
           "spread_pct": [
             2.88,
@@ -1077,15 +1077,15 @@
             -9.04,
             -9.3,
             -9.62,
-            -10.0
+            -9.98
           ]
         }
       }
     }
   },
   "screener": {
-    "scanned_count": 1104,
-    "market_score": 33,
+    "scanned_count": 1103,
+    "market_score": 30,
     "strategies": [
       "爆量長紅",
       "近高強勢",
@@ -1094,35 +1094,11 @@
     ],
     "candidates": [
       {
-        "code": "2374",
-        "name": "佳能",
-        "close": 64.0,
-        "change_pct": 9.97,
-        "volume_lots": 23445,
-        "tags": [
-          "爆量長紅",
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "2379",
-        "name": "瑞昱",
-        "close": 850.0,
-        "change_pct": 9.96,
-        "volume_lots": 20848,
-        "tags": [
-          "爆量長紅",
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "5388",
-        "name": "中磊",
-        "close": 93.2,
-        "change_pct": 9.91,
-        "volume_lots": 41089,
+        "code": "7765",
+        "name": "中華資安",
+        "close": 675.0,
+        "change_pct": 9.93,
+        "volume_lots": 15462,
         "tags": [
           "爆量長紅",
           "近高強勢",
@@ -1132,9 +1108,9 @@
       {
         "code": "3596",
         "name": "智易",
-        "close": 189.5,
-        "change_pct": 9.86,
-        "volume_lots": 14628,
+        "close": 208.0,
+        "change_pct": 9.76,
+        "volume_lots": 25211,
         "tags": [
           "爆量長紅",
           "近高強勢",
@@ -1142,11 +1118,11 @@
         ]
       },
       {
-        "code": "3704",
-        "name": "合勤控",
-        "close": 55.8,
-        "change_pct": 9.84,
-        "volume_lots": 64633,
+        "code": "5388",
+        "name": "中磊",
+        "close": 102.0,
+        "change_pct": 9.44,
+        "volume_lots": 100928,
         "tags": [
           "爆量長紅",
           "近高強勢",
@@ -1154,11 +1130,11 @@
         ]
       },
       {
-        "code": "4919",
-        "name": "新唐",
-        "close": 123.5,
-        "change_pct": 9.78,
-        "volume_lots": 26430,
+        "code": "2323",
+        "name": "中環",
+        "close": 11.3,
+        "change_pct": 9.18,
+        "volume_lots": 31326,
         "tags": [
           "爆量長紅",
           "近高強勢",
@@ -1166,80 +1142,13 @@
         ]
       },
       {
-        "code": "2316",
-        "name": "楠梓電",
-        "close": 146.0,
-        "change_pct": 9.77,
-        "volume_lots": 12827,
+        "code": "6446",
+        "name": "藥華藥",
+        "close": 1445.0,
+        "change_pct": 9.06,
+        "volume_lots": 11160,
         "tags": [
           "爆量長紅",
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "7765",
-        "name": "中華資安",
-        "close": 614.0,
-        "change_pct": 8.29,
-        "volume_lots": 13664,
-        "tags": [
-          "爆量長紅",
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "6526",
-        "name": "達發",
-        "close": 925.0,
-        "change_pct": 9.99,
-        "volume_lots": 8445,
-        "tags": [
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "6183",
-        "name": "關貿",
-        "close": 127.0,
-        "change_pct": 9.96,
-        "volume_lots": 5019,
-        "tags": [
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "3048",
-        "name": "益登",
-        "close": 46.45,
-        "change_pct": 9.94,
-        "volume_lots": 7243,
-        "tags": [
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "8033",
-        "name": "雷虎",
-        "close": 144.5,
-        "change_pct": 9.89,
-        "volume_lots": 6612,
-        "tags": [
-          "近高強勢",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "3025",
-        "name": "星通",
-        "close": 59.1,
-        "change_pct": 9.85,
-        "volume_lots": 3313,
-        "tags": [
           "近高強勢",
           "動能突破"
         ]
@@ -1247,130 +1156,64 @@
       {
         "code": "6550",
         "name": "北極星藥業-KY",
-        "close": 19.0,
-        "change_pct": 9.83,
-        "volume_lots": 3588,
+        "close": 20.9,
+        "change_pct": 10.0,
+        "volume_lots": 6126,
         "tags": [
           "近高強勢",
           "動能突破"
         ]
       },
       {
-        "code": "1597",
-        "name": "直得",
-        "close": 135.5,
-        "change_pct": 8.4,
-        "volume_lots": 7475,
+        "code": "5203",
+        "name": "訊連",
+        "close": 71.9,
+        "change_pct": 9.94,
+        "volume_lots": 4541,
         "tags": [
           "近高強勢",
           "動能突破"
         ]
       },
       {
-        "code": "2049",
-        "name": "上銀",
-        "close": 411.0,
-        "change_pct": 7.45,
-        "volume_lots": 30390,
-        "tags": [
-          "爆量長紅",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "2413",
-        "name": "環科",
-        "close": 55.2,
-        "change_pct": 7.39,
-        "volume_lots": 9693,
+        "code": "2349",
+        "name": "錸德",
+        "close": 9.51,
+        "change_pct": 9.94,
+        "volume_lots": 4532,
         "tags": [
           "近高強勢",
           "動能突破"
         ]
       },
       {
-        "code": "2485",
-        "name": "兆赫",
-        "close": 36.4,
-        "change_pct": 7.06,
-        "volume_lots": 38735,
-        "tags": [
-          "爆量長紅",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "4906",
-        "name": "正文",
-        "close": 37.95,
-        "change_pct": 5.12,
-        "volume_lots": 57213,
-        "tags": [
-          "爆量長紅",
-          "動能突破"
-        ]
-      },
-      {
-        "code": "3706",
-        "name": "神達",
-        "close": 72.3,
-        "change_pct": 3.73,
-        "volume_lots": 25885,
-        "tags": [
-          "爆量長紅",
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "2376",
-        "name": "技嘉",
-        "close": 246.0,
-        "change_pct": 3.36,
-        "volume_lots": 10974,
-        "tags": [
-          "爆量長紅",
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "2359",
-        "name": "所羅門",
-        "close": 123.0,
-        "change_pct": 2.5,
-        "volume_lots": 17850,
+        "code": "6214",
+        "name": "精誠",
+        "close": 235.0,
+        "change_pct": 9.81,
+        "volume_lots": 6019,
         "tags": [
           "近高強勢",
-          "穩健守盤"
-        ]
-      },
-      {
-        "code": "4576",
-        "name": "大銀微系統",
-        "close": 317.5,
-        "change_pct": 2.09,
-        "volume_lots": 14649,
-        "tags": [
-          "近高強勢",
-          "穩健守盤"
+          "動能突破"
         ]
       },
       {
         "code": "3036",
         "name": "文曄",
-        "close": 191.5,
-        "change_pct": 1.59,
-        "volume_lots": 19265,
+        "close": 198.0,
+        "change_pct": 3.39,
+        "volume_lots": 21012,
         "tags": [
-          "近高強勢",
-          "穩健守盤"
+          "爆量長紅",
+          "近高強勢"
         ]
       },
       {
-        "code": "2609",
-        "name": "陽明",
-        "close": 60.8,
-        "change_pct": 0.83,
-        "volume_lots": 11238,
+        "code": "3702",
+        "name": "大聯大",
+        "close": 87.5,
+        "change_pct": 2.1,
+        "volume_lots": 30127,
         "tags": [
           "近高強勢",
           "穩健守盤"
@@ -1379,280 +1222,82 @@
       {
         "code": "2382",
         "name": "廣達",
-        "close": 286.5,
-        "change_pct": 0.35,
-        "volume_lots": 22962,
+        "close": 289.5,
+        "change_pct": 1.05,
+        "volume_lots": 21389,
         "tags": [
           "近高強勢",
           "穩健守盤"
         ]
       },
       {
+        "code": "3706",
+        "name": "神達",
+        "close": 73.0,
+        "change_pct": 0.97,
+        "volume_lots": 23584,
+        "tags": [
+          "近高強勢",
+          "穩健守盤"
+        ]
+      },
+      {
+        "code": "2379",
+        "name": "瑞昱",
+        "close": 856.0,
+        "change_pct": 0.71,
+        "volume_lots": 11763,
+        "tags": [
+          "近高強勢",
+          "穩健守盤"
+        ]
+      },
+      {
+        "code": "3447",
+        "name": "展達",
+        "close": 23.1,
+        "change_pct": 10.0,
+        "volume_lots": 1157,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6541",
+        "name": "泰福-KY",
+        "close": 27.6,
+        "change_pct": 9.96,
+        "volume_lots": 281,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "3050",
+        "name": "鈺德",
+        "close": 9.97,
+        "change_pct": 9.92,
+        "volume_lots": 1583,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
         "code": "7823",
         "name": "奧義賽博-KY創",
-        "close": 121.0,
-        "change_pct": 10.0,
-        "volume_lots": 99,
+        "close": 133.0,
+        "change_pct": 9.92,
+        "volume_lots": 327,
         "tags": [
           "近高強勢"
         ]
       },
       {
-        "code": "4968",
-        "name": "立積",
-        "close": 89.2,
-        "change_pct": 9.99,
-        "volume_lots": 2719,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "4555",
-        "name": "氣立",
-        "close": 38.75,
-        "change_pct": 9.93,
-        "volume_lots": 409,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "3593",
-        "name": "力銘",
-        "close": 7.46,
-        "change_pct": 9.87,
-        "volume_lots": 44,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "2233",
-        "name": "宇隆",
-        "close": 123.0,
+        "code": "7803",
+        "name": "雲象科技-創",
+        "close": 12.3,
         "change_pct": 9.82,
-        "volume_lots": 2276,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "7750",
-        "name": "新代",
-        "close": 1790.0,
-        "change_pct": 9.82,
-        "volume_lots": 2035,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "6902",
-        "name": "GOGOLOOK",
-        "close": 141.0,
-        "change_pct": 9.73,
-        "volume_lots": 1270,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "8101",
-        "name": "華冠",
-        "close": 10.1,
-        "change_pct": 8.72,
-        "volume_lots": 1,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "6216",
-        "name": "居易",
-        "close": 20.45,
-        "change_pct": 8.49,
-        "volume_lots": 355,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "4108",
-        "name": "懷特",
-        "close": 11.3,
-        "change_pct": 8.13,
-        "volume_lots": 459,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "3645",
-        "name": "達邁",
-        "close": 51.5,
-        "change_pct": 8.08,
-        "volume_lots": 4361,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "6934",
-        "name": "心誠鎂",
-        "close": 77.5,
-        "change_pct": 7.64,
-        "volume_lots": 12,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "7812",
-        "name": "稜研科技*-創",
-        "close": 43.6,
-        "change_pct": 7.13,
-        "volume_lots": 113,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "6271",
-        "name": "同欣電",
-        "close": 218.5,
-        "change_pct": 6.85,
-        "volume_lots": 9849,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "4976",
-        "name": "佳凌",
-        "close": 28.8,
-        "change_pct": 6.67,
-        "volume_lots": 1135,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "8482",
-        "name": "商億-KY",
-        "close": 48.0,
-        "change_pct": 6.43,
-        "volume_lots": 3,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "4583",
-        "name": "台灣精銳",
-        "close": 435.0,
-        "change_pct": 6.36,
-        "volume_lots": 3126,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "3047",
-        "name": "訊舟",
-        "close": 14.2,
-        "change_pct": 5.97,
-        "volume_lots": 3756,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "1623",
-        "name": "大東電",
-        "close": 181.5,
-        "change_pct": 5.52,
-        "volume_lots": 162,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "3041",
-        "name": "揚智",
-        "close": 18.35,
-        "change_pct": 5.16,
-        "volume_lots": 3068,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "3694",
-        "name": "海華",
-        "close": 43.5,
-        "change_pct": 5.07,
-        "volume_lots": 4032,
-        "tags": [
-          "動能突破"
-        ]
-      },
-      {
-        "code": "1795",
-        "name": "美時",
-        "close": 180.5,
-        "change_pct": 4.94,
-        "volume_lots": 1759,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "4943",
-        "name": "康控-KY",
-        "close": 5.47,
-        "change_pct": 4.19,
-        "volume_lots": 7,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "2328",
-        "name": "廣宇",
-        "close": 46.45,
-        "change_pct": 4.15,
-        "volume_lots": 6561,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "3308",
-        "name": "聯德",
-        "close": 17.3,
-        "change_pct": 3.9,
-        "volume_lots": 79,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "6863",
-        "name": "永道-KY",
-        "close": 97.5,
-        "change_pct": 3.83,
-        "volume_lots": 130,
-        "tags": [
-          "近高強勢"
-        ]
-      },
-      {
-        "code": "6719",
-        "name": "力智",
-        "close": 178.0,
-        "change_pct": 3.79,
-        "volume_lots": 1010,
+        "volume_lots": 532,
         "tags": [
           "近高強勢"
         ]
@@ -1660,69 +1305,409 @@
       {
         "code": "6838",
         "name": "台新藥",
-        "close": 17.45,
-        "change_pct": 3.56,
-        "volume_lots": 133,
+        "close": 19.15,
+        "change_pct": 9.74,
+        "volume_lots": 1156,
         "tags": [
           "近高強勢"
         ]
       },
       {
-        "code": "3092",
-        "name": "鴻碩",
-        "close": 14.65,
-        "change_pct": 3.53,
-        "volume_lots": 172,
+        "code": "8478",
+        "name": "東哥遊艇",
+        "close": 125.5,
+        "change_pct": 9.61,
+        "volume_lots": 356,
         "tags": [
           "近高強勢"
         ]
       },
       {
-        "code": "2634",
-        "name": "漢翔",
-        "close": 56.6,
-        "change_pct": 3.47,
-        "volume_lots": 16841,
+        "code": "1213",
+        "name": "大飲",
+        "close": 6.88,
+        "change_pct": 9.55,
+        "volume_lots": 4,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "7786",
+        "name": "東方風能",
+        "close": 109.0,
+        "change_pct": 9.0,
+        "volume_lots": 145,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "9802",
+        "name": "鈺齊-KY",
+        "close": 64.8,
+        "change_pct": 8.36,
+        "volume_lots": 1038,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6467",
+        "name": "泰合",
+        "close": 225.0,
+        "change_pct": 7.14,
+        "volume_lots": 569,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "9958",
+        "name": "世紀鋼",
+        "close": 64.4,
+        "change_pct": 6.27,
+        "volume_lots": 3994,
+        "tags": [
+          "動能突破"
+        ]
+      },
+      {
+        "code": "4178",
+        "name": "永笙-KY",
+        "close": 15.35,
+        "change_pct": 5.86,
+        "volume_lots": 221,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2485",
+        "name": "兆赫",
+        "close": 38.0,
+        "change_pct": 4.4,
+        "volume_lots": 44819,
         "tags": [
           "爆量長紅"
         ]
       },
       {
-        "code": "6605",
-        "name": "帝寶",
-        "close": 135.5,
-        "change_pct": 3.44,
-        "volume_lots": 464,
+        "code": "2548",
+        "name": "華固",
+        "close": 115.0,
+        "change_pct": 4.07,
+        "volume_lots": 7904,
         "tags": [
           "近高強勢"
         ]
       },
       {
-        "code": "5608",
-        "name": "四維航",
-        "close": 15.1,
-        "change_pct": 3.42,
-        "volume_lots": 1912,
+        "code": "6782",
+        "name": "視陽",
+        "close": 359.0,
+        "change_pct": 3.91,
+        "volume_lots": 756,
         "tags": [
           "近高強勢"
         ]
       },
       {
-        "code": "2332",
-        "name": "友訊",
-        "close": 20.1,
-        "change_pct": 3.34,
-        "volume_lots": 30508,
+        "code": "1432",
+        "name": "大魯閣",
+        "close": 13.75,
+        "change_pct": 3.77,
+        "volume_lots": 138,
         "tags": [
-          "爆量長紅"
+          "近高強勢"
         ]
       },
       {
-        "code": "6176",
-        "name": "瑞儀",
-        "close": 78.3,
-        "change_pct": 3.3,
-        "volume_lots": 1794,
+        "code": "2851",
+        "name": "中再保",
+        "close": 44.0,
+        "change_pct": 3.65,
+        "volume_lots": 7727,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "4581",
+        "name": "光隆精密-KY",
+        "close": 46.5,
+        "change_pct": 3.33,
+        "volume_lots": 18,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6409",
+        "name": "旭隼",
+        "close": 808.0,
+        "change_pct": 2.8,
+        "volume_lots": 385,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2491",
+        "name": "吉祥全",
+        "close": 25.8,
+        "change_pct": 2.79,
+        "volume_lots": 367,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "7901",
+        "name": "大大寬頻",
+        "close": 55.0,
+        "change_pct": 2.61,
+        "volume_lots": 268,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1512",
+        "name": "瑞利",
+        "close": 5.03,
+        "change_pct": 2.44,
+        "volume_lots": 41,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2712",
+        "name": "遠雄來",
+        "close": 12.9,
+        "change_pct": 2.38,
+        "volume_lots": 1,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "7721",
+        "name": "微程式",
+        "close": 56.5,
+        "change_pct": 2.36,
+        "volume_lots": 99,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1470",
+        "name": "大統新創",
+        "close": 23.0,
+        "change_pct": 2.22,
+        "volume_lots": 9,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1103",
+        "name": "嘉泥",
+        "close": 12.25,
+        "change_pct": 2.08,
+        "volume_lots": 2322,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "4439",
+        "name": "冠星-KY",
+        "close": 98.0,
+        "change_pct": 2.08,
+        "volume_lots": 37,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2534",
+        "name": "宏盛",
+        "close": 15.5,
+        "change_pct": 1.97,
+        "volume_lots": 469,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1326",
+        "name": "台化",
+        "close": 59.4,
+        "change_pct": 1.89,
+        "volume_lots": 25093,
+        "tags": [
+          "穩健守盤"
+        ]
+      },
+      {
+        "code": "2880",
+        "name": "華南金",
+        "close": 35.45,
+        "change_pct": 1.87,
+        "volume_lots": 175139,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "3311",
+        "name": "閎暉",
+        "close": 35.55,
+        "change_pct": 1.86,
+        "volume_lots": 621,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1321",
+        "name": "大洋",
+        "close": 34.1,
+        "change_pct": 1.79,
+        "volume_lots": 321,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1736",
+        "name": "喬山",
+        "close": 115.0,
+        "change_pct": 1.77,
+        "volume_lots": 307,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "4536",
+        "name": "拓凱",
+        "close": 143.5,
+        "change_pct": 1.77,
+        "volume_lots": 85,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6505",
+        "name": "台塑化",
+        "close": 75.0,
+        "change_pct": 1.76,
+        "volume_lots": 45426,
+        "tags": [
+          "穩健守盤"
+        ]
+      },
+      {
+        "code": "7867",
+        "name": "特力屋",
+        "close": 49.05,
+        "change_pct": 1.76,
+        "volume_lots": 194,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6598",
+        "name": "ABC-KY",
+        "close": 24.4,
+        "change_pct": 1.67,
+        "volume_lots": 120,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2762",
+        "name": "世界健身-KY",
+        "close": 75.5,
+        "change_pct": 1.62,
+        "volume_lots": 72,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "6491",
+        "name": "晶碩",
+        "close": 380.5,
+        "change_pct": 1.6,
+        "volume_lots": 161,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "1325",
+        "name": "恆大",
+        "close": 25.6,
+        "change_pct": 1.59,
+        "volume_lots": 296,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "3530",
+        "name": "晶相光",
+        "close": 41.5,
+        "change_pct": 1.59,
+        "volume_lots": 25,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2731",
+        "name": "雄獅",
+        "close": 134.0,
+        "change_pct": 1.52,
+        "volume_lots": 139,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "2451",
+        "name": "創見",
+        "close": 291.5,
+        "change_pct": 1.39,
+        "volume_lots": 11344,
+        "tags": [
+          "穩健守盤"
+        ]
+      },
+      {
+        "code": "1795",
+        "name": "美時",
+        "close": 183.0,
+        "change_pct": 1.39,
+        "volume_lots": 1997,
+        "tags": [
+          "近高強勢"
+        ]
+      },
+      {
+        "code": "5522",
+        "name": "遠雄",
+        "close": 65.7,
+        "change_pct": 1.39,
+        "volume_lots": 556,
         "tags": [
           "近高強勢"
         ]
@@ -1730,110 +1715,110 @@
     ],
     "sectors_top": [
       {
-        "sector": "通訊／網通",
-        "avg_chg_pct": 1.28,
-        "up_ratio": 50.0,
-        "count": 26
-      },
-      {
-        "sector": "電子／測試與設備",
-        "avg_chg_pct": 0.46,
-        "up_ratio": 46.2,
-        "count": 26
-      },
-      {
-        "sector": "航運物流",
-        "avg_chg_pct": 0.44,
-        "up_ratio": 50.0,
-        "count": 24
-      },
-      {
-        "sector": "電子／半導體設備",
-        "avg_chg_pct": 0.42,
-        "up_ratio": 47.6,
-        "count": 21
-      },
-      {
-        "sector": "電子／光電與電腦",
-        "avg_chg_pct": 0.36,
-        "up_ratio": 52.6,
-        "count": 57
-      },
-      {
-        "sector": "電器電纜",
-        "avg_chg_pct": 0.31,
-        "up_ratio": 42.9,
-        "count": 14
-      },
-      {
-        "sector": "其他上市",
-        "avg_chg_pct": 0.22,
-        "up_ratio": 44.5,
-        "count": 445
-      },
-      {
-        "sector": "化學／生技",
-        "avg_chg_pct": 0.15,
-        "up_ratio": 45.7,
-        "count": 35
-      }
-    ],
-    "sectors_bottom": [
-      {
-        "sector": "生技／電子中游",
-        "avg_chg_pct": -1.56,
-        "up_ratio": 33.3,
-        "count": 9
-      },
-      {
-        "sector": "金融保險",
-        "avg_chg_pct": -1.15,
-        "up_ratio": 14.8,
-        "count": 27
-      },
-      {
         "sector": "水泥",
-        "avg_chg_pct": -0.7,
+        "avg_chg_pct": -0.19,
         "up_ratio": 14.3,
         "count": 7
       },
       {
-        "sector": "電子／通訊與零組件",
-        "avg_chg_pct": -0.68,
-        "up_ratio": 33.3,
-        "count": 6
+        "sector": "食品",
+        "avg_chg_pct": -0.23,
+        "up_ratio": 5.0,
+        "count": 20
+      },
+      {
+        "sector": "傳產綜合",
+        "avg_chg_pct": -0.47,
+        "up_ratio": 29.7,
+        "count": 37
+      },
+      {
+        "sector": "金融保險",
+        "avg_chg_pct": -0.71,
+        "up_ratio": 22.2,
+        "count": 27
       },
       {
         "sector": "紡織",
-        "avg_chg_pct": -0.58,
-        "up_ratio": 17.4,
-        "count": 46
+        "avg_chg_pct": -0.73,
+        "up_ratio": 17.0,
+        "count": 47
+      },
+      {
+        "sector": "鋼鐵",
+        "avg_chg_pct": -1.0,
+        "up_ratio": 20.7,
+        "count": 29
+      },
+      {
+        "sector": "塑膠",
+        "avg_chg_pct": -1.02,
+        "up_ratio": 16.7,
+        "count": 24
+      },
+      {
+        "sector": "電器電纜",
+        "avg_chg_pct": -1.13,
+        "up_ratio": 0.0,
+        "count": 14
+      }
+    ],
+    "sectors_bottom": [
+      {
+        "sector": "電子／通訊與零組件",
+        "avg_chg_pct": -3.88,
+        "up_ratio": 0.0,
+        "count": 6
+      },
+      {
+        "sector": "生技／電子中游",
+        "avg_chg_pct": -3.61,
+        "up_ratio": 33.3,
+        "count": 9
+      },
+      {
+        "sector": "電子／顯示與模組",
+        "avg_chg_pct": -3.6,
+        "up_ratio": 7.1,
+        "count": 14
+      },
+      {
+        "sector": "電子／測試與設備",
+        "avg_chg_pct": -3.49,
+        "up_ratio": 19.2,
+        "count": 26
+      },
+      {
+        "sector": "通訊／網通",
+        "avg_chg_pct": -3.32,
+        "up_ratio": 3.8,
+        "count": 26
       }
     ]
   },
   "premarket": {
     "nasdaq": {
       "name": "那斯達克",
-      "close": 24831.695,
-      "change": 1383.19,
-      "change_pct": 5.9,
-      "time": "2026-12-23 22:42",
+      "close": 25028.963,
+      "change": 1580.46,
+      "change_pct": 6.74,
+      "time": "2026-12-24 06:15",
       "source": "Yahoo Finance"
     },
     "dow": {
       "name": "道瓊",
-      "close": 49956.96,
-      "change": 2040.54,
-      "change_pct": 4.26,
-      "time": "2026-12-23 22:42",
+      "close": 50106.46,
+      "change": 2190.04,
+      "change_pct": 4.57,
+      "time": "2026-12-24 05:35",
       "source": "Yahoo Finance"
     },
     "vix": {
       "name": "VIX 恐慌指數",
-      "close": 17.36,
-      "change": -3.02,
-      "change_pct": -14.82,
-      "time": "2026-12-23 22:25",
+      "close": 15.68,
+      "change": -4.7,
+      "change_pct": -23.06,
+      "time": "2026-12-24 05:15",
       "source": "CBOE / Yahoo Finance"
     },
     "night_futures": {

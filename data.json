@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29 10:56:42 CST",
+  "updated_at": "2026-12-29 22:40:37 CST",
   "taiex": {
     "name": "加權指數",
     "close": 37870.34,
@@ -10,19 +10,19 @@
   "institutional_investors": [
     {
       "name": "自營商(自行買賣)",
-      "net_billion": -3.47
+      "net_billion": 50.32
     },
     {
       "name": "自營商(避險)",
-      "net_billion": -2.81
+      "net_billion": 23.11
     },
     {
       "name": "投信",
-      "net_billion": 23.44
+      "net_billion": 83.23
     },
     {
       "name": "外資及陸資(不含外資自營商)",
-      "net_billion": 17.06
+      "net_billion": 224.44
     },
     {
       "name": "外資自營商",
@@ -30,7 +30,7 @@
     },
     {
       "name": "合計",
-      "net_billion": 34.23
+      "net_billion": 381.1
     }
   ],
   "stocks": [
@@ -101,8 +101,8 @@
     "taiex": {
       "fast_period": 30,
       "slow_period": 90,
-      "fast": 38805.24,
-      "slow": 43691.68,
+      "fast": 38809.71,
+      "slow": 43693.17,
       "spread_pct": -11.18,
       "delta_5d_pct": -0.98,
       "signal": "空頭／慢線在上",
@@ -170,7 +170,7 @@
           39247.12,
           39078.72,
           38885.23,
-          38805.24
+          38809.71
         ],
         "slow": [
           45448.7,
@@ -202,7 +202,7 @@
           43948.78,
           43860.1,
           43771.87,
-          43691.68
+          43693.17
         ],
         "spread_pct": [
           0.28,
@@ -382,10 +382,10 @@
       "2454": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 3705.33,
-        "slow": 4105.0,
-        "spread_pct": -9.74,
-        "delta_5d_pct": -0.79,
+        "fast": 3707.17,
+        "slow": 4105.61,
+        "spread_pct": -9.7,
+        "delta_5d_pct": -0.75,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -451,7 +451,7 @@
             3743.83,
             3732.67,
             3711.17,
-            3705.33
+            3707.17
           ],
           "slow": [
             4130.28,
@@ -483,7 +483,7 @@
             4122.06,
             4114.33,
             4107.94,
-            4105.0
+            4105.61
           ],
           "spread_pct": [
             -0.18,
@@ -515,17 +515,17 @@
             -9.18,
             -9.28,
             -9.66,
-            -9.74
+            -9.7
           ]
         }
       },
       "2317": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 218.42,
-        "slow": 237.34,
-        "spread_pct": -7.97,
-        "delta_5d_pct": -0.13,
+        "fast": 218.5,
+        "slow": 237.37,
+        "spread_pct": -7.95,
+        "delta_5d_pct": -0.11,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -591,7 +591,7 @@
             219.25,
             218.75,
             218.15,
-            218.42
+            218.5
           ],
           "slow": [
             247.21,
@@ -623,7 +623,7 @@
             238.33,
             237.94,
             237.59,
-            237.34
+            237.37
           ],
           "spread_pct": [
             -1.94,
@@ -655,7 +655,7 @@
             -8.0,
             -8.07,
             -8.18,
-            -7.97
+            -7.95
           ]
         }
       }
@@ -664,10 +664,10 @@
       "0050": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 91.24,
+        "fast": 91.25,
         "slow": 101.93,
-        "spread_pct": -10.49,
-        "delta_5d_pct": -1.03,
+        "spread_pct": -10.48,
+        "delta_5d_pct": -1.02,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -733,7 +733,7 @@
             92.28,
             91.89,
             91.43,
-            91.24
+            91.25
           ],
           "slow": [
             105.74,
@@ -797,17 +797,17 @@
             -9.95,
             -10.16,
             -10.43,
-            -10.49
+            -10.48
           ]
         }
       },
       "0056": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 46.42,
+        "fast": 46.43,
         "slow": 52.42,
-        "spread_pct": -11.45,
-        "delta_5d_pct": -1.59,
+        "spread_pct": -11.43,
+        "delta_5d_pct": -1.57,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -872,8 +872,8 @@
             47.42,
             47.13,
             46.87,
-            46.59,
-            46.42
+            46.6,
+            46.43
           ],
           "slow": [
             53.96,
@@ -936,18 +936,18 @@
             -10.17,
             -10.56,
             -10.88,
-            -11.26,
-            -11.45
+            -11.25,
+            -11.43
           ]
         }
       },
       "00878": {
         "fast_period": 30,
         "slow_period": 90,
-        "fast": 28.63,
+        "fast": 28.64,
         "slow": 32.34,
-        "spread_pct": -11.46,
-        "delta_5d_pct": -1.86,
+        "spread_pct": -11.45,
+        "delta_5d_pct": -1.85,
         "signal": "空頭／慢線在上",
         "level": "bearish",
         "series": {
@@ -1013,7 +1013,7 @@
             29.15,
             28.98,
             28.78,
-            28.63
+            28.64
           ],
           "slow": [
             33.67,
@@ -1077,7 +1077,7 @@
             -10.36,
             -10.72,
             -11.15,
-            -11.46
+            -11.45
           ]
         }
       }
@@ -1085,7 +1085,7 @@
   },
   "screener": {
     "scanned_count": 1103,
-    "market_score": 46,
+    "market_score": 54,
     "strategies": [
       "爆量長紅",
       "近高強勢",
@@ -1792,26 +1792,26 @@
   "premarket": {
     "nasdaq": {
       "name": "那斯達克",
-      "close": 25090.63,
-      "change": 202.45,
-      "change_pct": 0.81,
-      "time": "2026-12-29 06:15",
+      "close": 25106.203,
+      "change": 88.92,
+      "change_pct": 0.36,
+      "time": "2026-12-29 22:40",
       "source": "Yahoo Finance"
     },
     "dow": {
       "name": "道瓊",
-      "close": 50481.92,
-      "change": 907.29,
-      "change_pct": 1.83,
-      "time": "2026-12-29 05:36",
+      "close": 50479.75,
+      "change": 679.92,
+      "change_pct": 1.37,
+      "time": "2026-12-29 22:40",
       "source": "Yahoo Finance"
     },
     "vix": {
       "name": "VIX 恐慌指數",
-      "close": 15.43,
-      "change": -1.92,
-      "change_pct": -11.07,
-      "time": "2026-12-29 05:15",
+      "close": 15.7,
+      "change": 0.02,
+      "change_pct": 0.13,
+      "time": "2026-12-29 22:25",
       "source": "CBOE / Yahoo Finance"
     },
     "night_futures": {
